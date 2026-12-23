@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#102e27">
+<title>浮光渔记 · 湖畔垂钓</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="pond.css">
+</head>
+<body>
+<main id="game">
+ <div id="scenery"></div>
+ <canvas id="water" aria-hidden="true"></canvas>
+ <canvas id="world" aria-label="垂钓水面，点击选择抛竿位置"></canvas>
+ <div class="shade"></div>
+ <header>
+  <div class="brand"><svg viewBox="0 0 66 56" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 35C6 22 16 6 32 5a25 25 0 0 1 24 16M10 42Q21 37 32 42T56 41M18 49Q25 47 32 49T47 49" stroke-width="2.3"/><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M20 39c1-10 3-15 7-19l-2-6q6 0 10 3 11-5 17 7-14-5-22 9l-4-1zm20-20a1.7 1.7 0 1 0 .01 0M21 38Q19 30 12 29q1 7 9 9m2 0q7-7 15-3-9 5-15 3"/><path d="M49 28q5 2 8 6m-12-3 2 3" stroke-width="2"/></svg><h1>浮光渔记</h1></div>
+  <button id="spot" class="glass" aria-label="切换钓场"></button>
+  <span class="spacer"></span>
+  <button id="album" class="glass" aria-label="水族图鉴"><i data-icon="book"></i><b>图鉴</b><span id="nFish"></span></button>
+  <button id="stats" class="round glass" title="垂钓记录与成就" aria-label="垂钓记录与成就"><i data-icon="trophy"></i></button>
+  <button id="music" class="round glass" title="播放背景音乐《一溪闲云》" aria-label="播放背景音乐《一溪闲云》"></button>
+  <button id="audio" class="round glass" title="音效" aria-label="音效"></button>
+  <button id="help" class="round glass" title="玩法与存档" aria-label="玩法与存档"><i data-icon="help"></i></button>
+ </header>
+ <button id="legend" class="glass" aria-label="咬钩光色与难度" title="咬钩光色与难度"></button>
+  <div id="fight" hidden>
+   <div class="fightLabel"><span id="effort">收线</span><span id="pct"></span></div>
+   <div class="track"><div id="pull"></div></div>
+   <div class="track thin"><div id="strain"></div></div>
+   <div class="fightLabel small"><span>鱼线张力</span><span id="warning">安全</span></div>
+  </div>
+ <div id="controls">
+  <div id="tip" role="status"></div>
+  <button id="action" class="primary"></button>
+ </div>
+ <div id="signal" hidden><strong>!</strong><b></b></div>
+ <div id="toast" role="status" hidden></div>
+ <span class="signature" role="img" aria-label="作者 Aski">Aski<svg viewBox="0 0 60 7" aria-hidden="true"><path fill="currentColor" d="M1 6C13 1 42-1 59 3Q32 2 1 6Z"/></svg></span>
+ <div id="cut" hidden></div>
+</main>
+<dialog id="modal" aria-labelledby="heading"><div id="sheet"></div></dialog>
+<input hidden id="upload" type="file" accept=".json,application/json">
+<script src="art.js"></script>
+<script src="game.js?v=slack2"></script>
+</body>
+</html>

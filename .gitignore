@@ -1,0 +1,11 @@
+/build/
+node_modules/
+*.dpapi
+.env
+.env.*
+*.log
+*.zip
+*.tar.gz
+.DS_Store
+Thumbs.db
+.openai/
